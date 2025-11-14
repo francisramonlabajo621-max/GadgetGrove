@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}New post · Gadget Grove{% endblock %}
+{% block content %}
+<section class="editor editor-layout">
+    <div class="editor-main">
+        <div class="auth-card__intro">
+            <p class="auth-eyebrow">Field notes</p>
+            <h1>Publish a new gadget note</h1>
+            <p>Write about a teardown, field test, or prototype—then add a crisp summary so others can scan it fast.</p>
+        </div>
+        <form method="post" class="auth-form editor-form" data-editor-form>
+            <div class="form-grid">
+                <label class="form-field">
+                    <span>Title</span>
+                    <input type="text" name="title" required placeholder="Snappy headline" data-input="title">
+                </label>
+                <label class="form-field">
+                    <span>Category</span>
+                    <input type="text" name="category" placeholder="Keyboards, wearables, audio..." data-input="category">
+                </label>
+            </div>
+            <label class="form-field">
+                <span>Summary <span class="field-hint">(max 200 characters)</span></span>
+                <input type="text" name="summary" maxlength="200" required placeholder="One sentence hook" data-input="summary">
+            </label>
+            <label class="form-field">
+                <span>Content</span>
+                <textarea name="content" rows="10" required placeholder="Share what you tested, what broke, what impressed you..." data-input="content"></textarea>
+            </label>
+            <label class="form-field">
+                <span>Hero image URL</span>
+                <input type="url" name="image_url" placeholder="https://images.unsplash.com/..." data-input="image">
+            </label>
+            <button type="submit" class="btn full">Publish note</button>
+        </form>
+    </div>
+
+    <aside class="editor-sidebar">
+        <div class="preview-card">
+            <img data-preview-image src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=60" alt="Hero preview">
+            <div class="preview-body">
+                <p class="category-pill" data-preview-category>General</p>
+                <h3 data-preview-title>Give your story a title</h3>
+                <p class="preview-summary" data-preview-summary>Summaries help readers see why this build matters.</p>
+            </div>
+        </div>
+        <div class="editor-sidebar-card">
+            <h4>Publishing tips</h4>
+            <ul class="editor-tips">
+                <li><strong>Be specific.</strong> Mention firmware versions, parts, or tools.</li>
+                <li><strong>Lead with impact.</strong> Your summary should state what you learned.</li>
+                <li><strong>Add a visual.</strong> Hero images make the feed feel alive.</li>
+            </ul>
+            <p class="muted small">Need inspiration? Browse recent stories to see formatting ideas.</p>
+        </div>
+    </aside>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.querySelector('[data-editor-form]');
+        if (!form) return;
+        const preview = {
+            title: document.querySelector('[data-preview-title]'),
+            summary: document.querySelector('[data-preview-summary]'),
+            category: document.querySelector('[data-preview-category]'),
+            image: document.querySelector('[data-preview-image]'),
+        };
+        const defaults = {
+            title: 'Give your story a title',
+            summary: 'Summaries help readers see why this build matters.',
+            category: 'General',
+            image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=60',
+        };
+
+        const updatePreview = () => {
+            const title = form.querySelector('[data-input="title"]')?.value.trim() || defaults.title;
+            const summary = form.querySelector('[data-input="summary"]')?.value.trim() || defaults.summary;
+            const category = form.querySelector('[data-input="category"]')?.value.trim() || defaults.category;
+            const image = form.querySelector('[data-input="image"]')?.value.trim() || defaults.image;
+
+            if (preview.title) preview.title.textContent = title;
+            if (preview.summary) preview.summary.textContent = summary;
+            if (preview.category) preview.category.textContent = category;
+            if (preview.image) preview.image.src = image;
+        };
+
+        form.addEventListener('input', updatePreview);
+        updatePreview();
+    });
+</script>
+{% endblock %}
+

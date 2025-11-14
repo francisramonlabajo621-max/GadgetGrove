@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Join Gadget Grove{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <div class="auth-card__intro">
+        <p class="auth-eyebrow">Join the lab</p>
+        <h1>Create your Gadget Grove account</h1>
+        <p>Post build logs, follow other makers, and keep all your tinkering notes in one place.</p>
+    </div>
+    <form method="post" class="auth-form">
+        <label class="form-field">
+            <span>Username</span>
+            <input type="text" name="username" required autocomplete="username" placeholder="choose-a-handle">
+        </label>
+        <label class="form-field">
+            <span>Password</span>
+            <input type="password" name="password" required autocomplete="new-password" placeholder="At least 8 characters">
+        </label>
+        <label class="form-field">
+            <span>Confirm password</span>
+            <input type="password" name="confirm_password" required autocomplete="new-password" placeholder="Repeat your password">
+        </label>
+        <button type="submit" class="btn full">Create account</button>
+    </form>
+    <p class="auth-switch">Already in the club? <a href="{{ url_for('login') }}">Sign in here</a>.</p>
+</section>
+{% endblock %}
+

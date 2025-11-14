@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Gadget Grove{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}">
+    <script>
+        (function () {
+            try {
+                var storedTheme = localStorage.getItem('gg-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = storedTheme || (prefersDark ? 'dark' : 'light');
+                document.documentElement.dataset.theme = theme;
+            } catch (err) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="logo" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='logo.svg') }}" alt="Gadget Grove logo" class="logo-mark">
+            Gadget Grove
+        </a>
+        <div class="header-controls">
+            <nav>
+                {% if current_user.is_authenticated %}
+                    <span class="welcome-pill">Welcome, {{ current_user.username }}</span>
+                {% endif %}
+                <a href="{{ url_for('index') }}">Stories</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('add_post') }}">New post</a>
+                    <form action="{{ url_for('logout') }}" method="post" class="inline-form">
+                        <button type="submit" class="linkish">Sign out</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Sign in</a>
+                    <a href="{{ url_for('register') }}">Join</a>
+                {% endif %}
+            </nav>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+                <span class="theme-toggle-icon" aria-hidden="true"></span>
+                <span class="theme-toggle-label">Dark</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-stack">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <p>&copy; {{ current_year }} Gadget Grove &middot; Gadgets, wearables, tinkering notes.</p>
+    </div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const toggle = document.querySelector('[data-theme-toggle]');
+        const label = document.querySelector('.theme-toggle-label');
+        const root = document.documentElement;
+
+        const syncLabel = () => {
+            const isDark = root.dataset.theme === 'dark';
+            if (label) {
+                label.textContent = isDark ? 'Light' : 'Dark';
+            }
+            toggle?.setAttribute('aria-pressed', String(isDark));
+        };
+
+        toggle?.addEventListener('click', () => {
+            const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = nextTheme;
+            try {
+                localStorage.setItem('gg-theme', nextTheme);
+            } catch (err) {
+                // ignore storage errors
+            }
+            syncLabel();
+        });
+
+        syncLabel();
+    });
+</script>
+</body>
+</html>
+

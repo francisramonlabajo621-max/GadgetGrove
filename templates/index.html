@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Gadget Grove{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Your daily download on the tools we carry</h1>
+    <p>Read hands-on notes from gadget enthusiasts. Filter by category or search for the device you care about.</p>
+</section>
+
+<form class="filters" method="get">
+    <input type="text" name="q" placeholder="Search keyboards, phones, headsets..." value="{{ query }}">
+    <select name="category">
+        <option value="">All categories</option>
+        {% for cat in categories %}
+            <option value="{{ cat }}" {% if cat == category %}selected{% endif %}>{{ cat }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Apply</button>
+</form>
+
+<div class="grid">
+    {% for post in posts %}
+        <article class="card">
+            <a href="{{ url_for('post_detail', post_id=post.id) }}">
+                <img src="{{ post.hero_image() }}" alt="{{ post.title }}">
+                <div class="card-body">
+                    <p class="category">{{ post.category or "General" }}</p>
+                    <h2>{{ post.title }}</h2>
+                    <span class="meta meta-inline">By {{ post.author.username }} · {{ post.date_posted.strftime('%b %d, %Y') }}</span>
+                    <p class="card-summary">{{ post.summary }}</p>
+                </div>
+            </a>
+        </article>
+    {% else %}
+        <p>No posts yet. Be the first to publish something shiny.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · Gadget Grove{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('index') }}">← Back to stories</a>
+<article class="post-detail">
+    <img class="hero" src="{{ post.hero_image() }}" alt="{{ post.title }}">
+    <div class="post-header">
+        <p class="category-pill">{{ post.category or "General" }}</p>
+        <h1>{{ post.title }}</h1>
+        <p class="post-summary">{{ post.summary }}</p>
+         <div class="post-meta">
+             <span>By <strong>{{ post.author.username }}</strong></span>
+             <span>&middot;</span>
+             <span>{{ post.date_posted.strftime('%B %d, %Y') }}</span>
+         </div>
+    </div>
+    <div class="post-content">{{ post.content | replace('\n', '<br>') | safe }}</div>
+    {% if current_user.is_authenticated and current_user.id == post.user_id %}
+        <div class="post-actions">
+            <a class="btn" href="{{ url_for('edit_post', post_id=post.id) }}">Edit</a>
+            <form action="{{ url_for('delete_post', post_id=post.id) }}" method="post" onsubmit="return confirm('Delete this post?');">
+                <button type="submit" class="btn danger">Delete</button>
+            </form>
+        </div>
+    {% endif %}
+</article>
+
+<section class="comments" id="comments">
+    <div class="comments-header">
+        <div>
+            <p class="auth-eyebrow">Feedback</p>
+            <h2>Comments</h2>
+        </div>
+        <p class="muted">Share tips, ask questions, or add your own field notes.</p>
+    </div>
+    {% if current_user.is_authenticated %}
+        <form method="post" class="comment-form">
+            <label class="form-field">
+                <span>Your thoughts</span>
+                <textarea name="body" rows="4" placeholder="Share your experience with this gadget" required></textarea>
+            </label>
+            <button type="submit" class="btn">Post comment</button>
+        </form>
+    {% else %}
+        <p class="auth-switch"><a href="{{ url_for('login', next=request.path) }}">Sign in</a> to drop a comment.</p>
+    {% endif %}
+
+    <div class="comment-list">
+        {% for comment in comments %}
+            <article class="comment-card">
+                <div class="comment-meta">
+                    <div>
+                        <div class="comment-author">{{ comment.author.username }}</div>
+                        <span class="comment-date">{{ comment.created_at.strftime('%b %d, %Y %H:%M') }}</span>
+                    </div>
+                    <span class="comment-dot">•</span>
+                </div>
+                <p>{{ comment.body }}</p>
+            </article>
+        {% else %}
+            <p class="comment-empty">No comments yet. Be the first to break the silence.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+

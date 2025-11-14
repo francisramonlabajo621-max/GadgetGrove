@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ post.title }} · Gadget Grove{% endblock %}
+{% block content %}
+<section class="editor">
+    <div class="auth-card__intro">
+        <p class="auth-eyebrow">Update</p>
+        <h1>Edit post</h1>
+        <p>Tweak the headline, tighten the summary, or add new findings before republishing.</p>
+    </div>
+    <form method="post" class="auth-form editor-form">
+        <div class="form-grid">
+            <label class="form-field">
+                <span>Title</span>
+                <input type="text" name="title" value="{{ post.title }}" required>
+            </label>
+            <label class="form-field">
+                <span>Category</span>
+                <input type="text" name="category" value="{{ post.category }}">
+            </label>
+        </div>
+        <label class="form-field">
+            <span>Summary</span>
+            <input type="text" name="summary" value="{{ post.summary }}" maxlength="200" required>
+        </label>
+        <label class="form-field">
+            <span>Content</span>
+            <textarea name="content" rows="10" required>{{ post.content }}</textarea>
+        </label>
+        <label class="form-field">
+            <span>Hero image URL</span>
+            <input type="url" name="image_url" value="{{ post.image_url }}">
+        </label>
+        <button type="submit" class="btn full">Save changes</button>
+    </form>
+</section>
+{% endblock %}
+
